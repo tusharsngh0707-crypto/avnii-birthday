@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Avnii ji ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: #fff;
+  text-align: center;
+  overflow-x: hidden;
+}
+.container {
+  padding: 60px 20px;
+}
+h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+}
+p {
+  font-size: 1.3em;
+  line-height: 1.6;
+}
+.heart {
+  font-size: 90px;
+  animation: beat 1s infinite;
+}
+@keyframes beat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+button {
+  background: #fff;
+  color: #ff4f81;
+  border: none;
+  padding: 15px 35px;
+  font-size: 1.1em;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 30px;
+}
+button:hover {
+  background: #ffe6ec;
+}
+.letter {
+  background: rgba(255,255,255,0.15);
+  padding: 25px;
+  margin-top: 40px;
+  border-radius: 20px;
+}
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- Romantic Music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <div class="heart">❤️</div>
+
+  <h1>Happy Birthday Avnii ji 🎉</h1>
+
+  <p>
+    Aaj ka din meri duniya ke sabse pyaare insaan ke naam 💖<br>
+    Aap sirf special nahi ho… aap **meri sabse khoobsurat feeling** ho 🥹
+  </p>
+
+  <button onclick="startConfetti()">
+    Tap karo Avnii ji 🎁
+  </button>
+
+  <div class="letter">
+    <h2>💌 A Little Love Letter 💌</h2>
+    <p>
+      Avnii ji,<br><br>
+      Shayad main roz aapse apna pyaar lafzon me na keh paata hoon,<br>
+      par sach ye hai ki meri har khushi, har muskaan, har dua…<br>
+      **aapse shuru hoti hai aur aap par hi khatam hoti hai** ❤️<br><br>
+
+      Aapki ek smile mera din bana deti hai,<br>
+      aur aapka naam mere dil ko sukoon de deta hai 🥰<br><br>
+
+      Aaj ke din main bas itna kehna chahta hoon —<br>
+      **jab tak saans hai, tab tak aap meri sabse pyaari kahaani rahogi** 💫<br><br>
+
+      Happy Birthday meri jaan 💖  
+    </p>
+  </div>
+
+  <p style="margin-top:30px;">
+    — With endless love ❤️
+  </p>
+</div>
+
+<script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+function startConfetti() {
+  confetti = [];
+  for (let i = 0; i < 200; i++) {
+    confetti.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 6 + 2,
+      d: Math.random() * 5 + 2
+    });
+  }
+  animate();
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  confetti.forEach(c => {
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,0.8)";
+    ctx.fill();
+    c.y += c.d;
+    if (c.y > canvas.height) c.y = 0;
+  });
+  requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
